@@ -1,37 +1,18 @@
-# LinkedIn announcement — resource-ledger
+# LinkedIn announcement — Resource Ledger
 
-Infrastructure knowledge lives in three bad places: someone's head, a
-stale wiki, or the live system itself. All three lose to turnover and
-time.
+---
 
-So I built `resource-ledger` — a tiny convention for operating
-infrastructure from a git tree. Every managed resource (a cluster, a
-node, a VM, a storage node) carries four files:
+Operational knowledge dies in three places: someone's head, a stale wiki, or the live system you have to log into to learn anything. When the operator is an AI agent, that's fatal — it starts every session from zero and has nowhere to record what it learned. A bigger prompt is not a memory.
 
-- `INVENTORY.yaml` — the machine-readable truth: capacity, services,
-  ports, mounts
-- `CONTRACT.md` — the guardrails an agent must obey
-- `RUNBOOK.md` — how to do common ops, each with a verify step
-- `JOURNAL.md` — append-only: what changed, why, how it was verified,
-  the rollback path
+So I built the smallest honest version of a fix: treat every managed resource — a cluster, a node, a storage system — as a versioned git record an agent reads *before* it acts and writes *after*. Four files: the facts, the guardrails, the runbook, and an append-only journal of what changed and how it was verified.
 
-The loop is the whole idea: **read first → check feasibility against
-recorded capacity → act minimally and reversibly → verify with an
-observable signal → write back → commit.** The next session — human or
-agent — inherits the knowledge instead of rediscovering it.
+The part that earns its keep is the feasibility check. "Add a service on port 9200" returns *"port taken, here's what's free"* instead of a silent collision at 2 AM. The agent reasons about whether a change is safe instead of forcing it.
 
-The feasibility check is the part that earns its keep. "Add a service
-on port 9200" returns *"port taken, here's what's free"* instead of a
-silent collision. "Raise heap to 24 GB" returns *"that violates heap ≤
-50% of RAM on a 32 GB node"* instead of an OOM at 2 AM.
+This is the **Memory** layer of QA Veritas — a small platform I'm building to explore how AI agents reason about, verify, and operate complex systems, rather than just generate code.
 
-It's small on purpose — a Python CLI and a directory convention. MIT
-licensed.
+Memory + Reasoning + Verification + Action. This is where the loop starts.
 
-Repo: github.com/qa-veritas/resource-ledger
+Repo + write-up in the comments.
 
-What does your team use as the source of truth for "what is this
-resource and what's safe to do to it"? Curious how others avoid the
-stale-wiki failure mode.
-
-#infrastructure #platformengineering #sre #aiengineering
+---
+*First comment:* Repo: github.com/qa-veritas/resource-ledger · Platform: github.com/qa-veritas
