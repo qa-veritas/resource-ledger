@@ -1,0 +1,21 @@
+# Authoritative, machine-readable truth for this resource.
+# If reality and this file disagree, reality wins — fix the file.
+id: db-1
+kind: search-index-node
+vcpu_total: 8
+vcpu_used: 4
+ram_mb_total: 32768
+ram_mb_used: 8192
+disk_gb_total: 500
+disk_gb_used: 430
+services:
+  - name: index
+    port: 9200
+  - name: index-transport
+    port: 9300
+mounts:
+  - /data/index
+  - /data/snapshots
+notes: >-
+  Data-bearing search/index node. Do not delete /data/index or its
+  volumes. Heap rule of thumb: <= 50% of RAM and never > 31 GB.
