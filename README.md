@@ -1,5 +1,7 @@
 # resource-ledger
 
+[![ci](https://github.com/qa-veritas/resource-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/qa-veritas/resource-ledger/actions/workflows/ci.yml)
+
 **Operate infrastructure from a git tree that AI agents read and
 maintain.**
 
